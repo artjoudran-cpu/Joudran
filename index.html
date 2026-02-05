@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدران | Joudran</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --bg-overlay: rgba(255, 255, 255, 0.90);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            /* صورة الخلفية */
+            background-image: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=2070'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            background: var(--bg-overlay);
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+            margin: 20px;
+            position: relative;
+        }
+
+        /* زر تغيير اللغة */
+        .lang-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px; /* سيتغير مكانه بالجافاسكربت عند تغيير اللغة */
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        /* ضبط مكان الزر في الوضع الانجليزي */
+        html[dir="ltr"] .lang-btn {
+            left: auto;
+            right: 20px;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .file-upload-wrapper {
+            background: #fff;
+            padding: 15px;
+            border: 2px dashed var(--accent-color);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        button.submit-btn:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">English</button>
+
+    <h1 id="appTitle">جُدران</h1>
+    <p class="subtitle" id="appSubtitle">حول ذكرياتك إلى قطع فنية على الألمنيوم</p>
+
+    <form action="https://formsubmit.co/artjoudran@gmail.com" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <input type="text" name="name" id="inputName" placeholder="الاسم الكامل" required>
+        </div>
+
+        <div class="form-group">
+            <input type="tel" name="phone" id="inputPhone" placeholder="رقم الهاتف" required>
+        </div>
+
+        <div class="form-group">
+            <input type="email" name="email" id="inputEmail" placeholder="البريد الإلكتروني" required>
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="address" id="inputAddress" placeholder="عنوان التوصيل" required>
+        </div>
+
+        <div class="form-group">
+            <label id="labelPhoto">ارفع الصورة المراد طباعتها:</label>
+            <div class="file-upload-wrapper">
+                <input type="file" name="attachment" accept="image/*" required>
+            </div>
+        </div>
+
+        <input type="hidden" name="_subject" value="New Joudran Order">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+
+        <button type="submit" class="submit-btn" id="btnSubmit">إرسال الطلب الآن</button>
+    </form>
+
+    <div class="footer-text" id="footerText">
+        © 2026 Joudran Art - جميع الحقوق محفوظة
+    </div>
+</div>
+
+<script>
+    // قاموس الترجمة
+    const translations = {
+        ar: {
+            title: "جُدران",
+            subtitle: "حول ذكرياتك إلى قطع فنية على الألمنيوم",
+            namePlace: "الاسم الكامل",
+            phonePlace: "رقم الهاتف",
+            emailPlace: "البريد الإلكتروني",
+            addrPlace: "عنوان التوصيل (المدينة - الشارع)",
+            labelPhoto: "ارفع الصورة المراد طباعتها:",
+            btnSubmit: "إرسال الطلب الآن",
+            footer: "© 2026 Joudran Art - جميع الحقوق محفوظة",
+            langBtn: "English"
+        },
+        en: {
+            title: "Joudran",
+            subtitle: "Turn your memories into aluminum art pieces",
+            namePlace: "Full Name",
+            phonePlace: "Phone Number",
+            emailPlace: "Email Address",
+            addrPlace: "Delivery Address (City - Street)",
+            labelPhoto: "Upload the photo to print:",
+            btnSubmit: "Submit Order Now",
+            footer: "© 2026 Joudran Art - All rights reserved",
+            langBtn: "عربي"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function toggleLanguage() {
+        // تبديل اللغة
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        const t = translations[currentLang];
+
+        // تغيير اتجاه الصفحة
+        document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', currentLang);
+
+        // تحديث النصوص
+        document.getElementById('appTitle').textContent = t.title;
+        document.getElementById('appSubtitle').textContent = t.subtitle;
+        document.getElementById('labelPhoto').textContent = t.labelPhoto;
+        document.getElementById('btnSubmit').textContent = t.btnSubmit;
+        document.getElementById('footerText').textContent = t.footer;
+        document.getElementById('langSwitcher').textContent = t.langBtn;
+
+        // تحديث الـ Placeholders (النصوص داخل الخانات)
+        document.getElementById('inputName').placeholder = t.namePlace;
+        document.getElementById('inputPhone').placeholder = t.phonePlace;
+        document.getElementById('inputEmail').placeholder = t.emailPlace;
+        document.getElementById('inputAddress').placeholder = t.addrPlace;
+    }
+</script>
+
+</body>
+</html>
